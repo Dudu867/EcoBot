@@ -1,0 +1,108 @@
+import discord
+from discord.ext import commands
+import random
+
+# Configuração do bot
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+# Quando o bot iniciar
+@bot.event
+async def on_ready():
+    print(f'Bot conectado como {bot.user}')
+
+# Boas-vindas
+@bot.command()
+async def hello(ctx):
+    await ctx.send('Olá! 🌱 Eu sou o EcoBot! Vamos ajudar o planeta?')
+
+# Dicas ecológicas
+dicas = [
+    'Evite utilizar sacolas plásticas! 🛍️',
+    'Economize água durante o banho! 💧',
+    'Separe o lixo reciclável! ♻️',
+    'Utilize garrafas reutilizáveis!',
+    'Apague as luzes quando sair de um cômodo! 💡'
+]
+
+contador = 0
+
+@bot.command()
+async def dica(ctx):
+    global contador
+
+    await ctx.send(dicas[contador])
+
+    contador += 1
+
+    if contador >= len(dicas):
+        contador = 0
+
+# Separação de materiais
+@bot.command()
+async def reciclar(ctx):
+    await ctx.send(
+        '♻️ COMO SEPARAR O LIXO:\n'
+        '📄 Papel: caixa azul\n'
+        '🥫 Metal: caixa amarela\n'
+        '🥤 Plástico: caixa vermelha\n'
+        '🍾 Vidro: caixa verde\n'
+        'Atenção: verifique as regras de coleta da sua cidade!'
+    )
+
+# Ideias de reutilização
+@bot.command()
+async def reutilizar(ctx):
+    ideias = [
+        'Transforme potes de vidro em porta-lápis!',
+        'Use caixas de papelão para organizar objetos!',
+        'Transforme garrafas em vasos de plantas!',
+        'Reutilize folhas de papel para rascunhos!'
+    ]
+    await ctx.send(random.choice(ideias))
+
+# Desafios sustentáveis
+@bot.command()
+async def desafio(ctx):
+    desafios = [
+        'Passe um dia sem utilizar garrafas descartáveis!',
+        'Separe corretamente o lixo da sua casa!',
+        'Evite utilizar sacolas plásticas hoje!',
+        'Reutilize algum objeto que seria descartado!'
+    ]
+    await ctx.send('🌎 Seu desafio de hoje:\n' + random.choice(desafios))
+
+# Tempo de decomposição
+@bot.command()
+async def tempo(ctx, material):
+    tempos = {
+        'plastico': 'Alguns tipos de plástico podem levar centenas de anos para se decompor.',
+        'papel': 'O papel pode se decompor em algumas semanas ou meses.',
+        'vidro': 'O vidro pode permanecer no ambiente por milhares de anos.',
+        'lata': 'Latas de alumínio podem levar centenas de anos.'
+    }
+
+    material = material.lower()
+
+    if material in tempos:
+        await ctx.send(tempos[material])
+    else:
+        await ctx.send('Material não encontrado! Tente: plastico, papel, vidro ou lata.')
+
+# Comando de ajuda
+@bot.command()
+async def ajuda(ctx):
+    await ctx.send(
+        '**🌱 COMANDOS DO ECOBOT 🌱**\n'
+        '$hello - Boas-vindas\n'
+        '$dica - Receba uma dica ecológica\n'
+        '$reciclar - Aprenda a separar o lixo\n'
+        '$reutilizar - Descubra ideias de reutilização\n'
+        '$desafio - Receba um desafio sustentável\n'
+        '$tempo plastico - Consulte o tempo de decomposição'
+    )
+
+# Token do bot
+bot.run('SEU_TOKEN_AQUI')
