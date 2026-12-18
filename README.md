@@ -1,51 +1,42 @@
-# 🌱 EcoBot – Seu assistente ecológico
+# 🌱 EcoBot
 
-## 📌 Sobre o projeto
-O EcoBot é um bot para Discord desenvolvido em Python com a biblioteca `discord.py`.
+## Sobre o projeto
+O EcoBot é um bot de Discord desenvolvido em Python para incentivar hábitos sustentáveis e ajudar adolescentes a reduzir a produção de lixo doméstico.
 
-Seu objetivo é ajudar adolescentes a adotarem hábitos mais sustentáveis, reduzindo a produção de lixo e incentivando a preservação do meio ambiente.
+## Público-alvo
+Adolescentes que desejam aprender a preservar o meio ambiente e reduzir o desperdício.
 
-## 🎯 Público-alvo
-Adolescentes que desejam reduzir a quantidade de lixo que produzem em casa, mas não sabem por onde começar.
+## Funcionalidades
+- Dicas ecológicas em ordem sequencial.
+- Orientações sobre reciclagem.
+- Sugestões de reutilização.
+- Desafios sustentáveis.
+- Informações sobre decomposição de materiais.
+- Sistema de ajuda com descrições dos comandos.
 
-## ⚙️ Funcionalidades
+## Comandos
 
-- Envia dicas ecológicas em uma ordem específica.
-- Ensina como separar materiais recicláveis.
-- Sugere maneiras de reutilizar objetos.
-- Apresenta desafios sustentáveis.
-- Informa sobre o tempo de decomposição de diferentes materiais.
-- Disponibiliza um comando de ajuda.
-
-## 💻 Comandos
-
-| Comando | Função |
+| Comando | Descrição |
 |---|---|
-| `$hello` | Apresenta o EcoBot. |
 | `$help` | Mostra os comandos disponíveis. |
 | `$dica` | Envia uma dica ecológica. |
 | `$reciclar` | Ensina a separar o lixo. |
-| `$reutilizar` | Sugere ideias de reutilização. |
+| `$reutilizar` | Sugere formas de reutilização. |
 | `$desafio` | Apresenta um desafio sustentável. |
 | `$tempo plastico` | Informa sobre a decomposição do plástico. |
 
-## 🛠️ Tecnologias utilizadas
-
+## Tecnologias
 - Python
 - Discord.py
-- Biblioteca Random
+- Python-dotenv
 
-## 🚀 Como executar
+## Como executar
+1. Instale as dependências com `pip install -r requirements.txt`.
+2. Configure o token no arquivo `.env`.
+3. Habilite Message Content Intent no Discord Developer Portal.
+4. Execute `python main.py`.
 
-1. Instale o Python.
-2. Instale a biblioteca Discord.py:
-   `pip install discord.py`
-3. Configure o token do bot no arquivo principal.
-4. Execute o arquivo `main.py`.
-5. Utilize os comandos no servidor do Discord.
-
-## 🌎 Objetivo final
-
+## Objetivo
 Incentivar pequenas mudanças no cotidiano que contribuam para um planeta mais limpo e sustentável.
 
-**EcoBot – Pequenas atitudes, grandes mudanças! 🌱**
+**EcoBot – Pequenas atitudes, grandes mudanças! 🌎**
