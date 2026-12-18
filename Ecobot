@@ -1,24 +1,21 @@
 import discord
 from discord.ext import commands
 import random
+import os
 
-# Configuração do bot
 intents = discord.Intents.default()
 intents.message_content = True
 
-bot = commands.Bot(command_prefix='$', intents=intents)
+bot = commands.Bot(
+    command_prefix='$',
+    intents=intents,
+    help_command=None
+)
 
-# Quando o bot iniciar
-@bot.event
-async def on_ready():
-    print(f'Bot conectado como {bot.user}')
+# ==========================================
+# 2. LISTAS E VARIÁVEIS
+# ==========================================
 
-# Boas-vindas
-@bot.command()
-async def hello(ctx):
-    await ctx.send('Olá! 🌱 Eu sou o EcoBot! Vamos ajudar o planeta?')
-
-# Dicas ecológicas
 dicas = [
     'Evite utilizar sacolas plásticas! 🛍️',
     'Economize água durante o banho! 💧',
@@ -27,56 +24,113 @@ dicas = [
     'Apague as luzes quando sair de um cômodo! 💡'
 ]
 
-contador = 0
+desafios = [
+    'Passe um dia sem utilizar garrafas descartáveis!',
+    'Separe corretamente o lixo da sua casa!',
+    'Evite utilizar sacolas plásticas hoje!',
+    'Reutilize algum objeto que seria descartado!',
+    'Economize água durante suas atividades!'
+]
 
-@bot.command()
-async def dica(ctx):
-    global contador
+ideias = [
+    'Transforme potes de vidro em porta-lápis!',
+    'Use caixas de papelão para organizar objetos!',
+    'Transforme garrafas em vasos de plantas!',
+    'Reutilize folhas de papel para rascunhos!'
+]
 
-    await ctx.send(dicas[contador])
+contador_dicas = 0
 
-    contador += 1
+# ==========================================
+# 3. EVENTO DE INICIALIZAÇÃO
+# ==========================================
 
-    if contador >= len(dicas):
-        contador = 0
+@bot.event
+async def on_ready():
+    print(f'Bot conectado como {bot.user}')
+    print('🌱 Bem-vindo ao EcoBot!')
+    print('================================')
+    print('COMANDOS DISPONÍVEIS:')
+    print('$help - Mostra todos os comandos')
+    print('$hello - Apresenta o bot')
+    print('$dica - Envia uma dica ecológica')
+    print('$reciclar - Ensina a separar o lixo')
+    print('$reutilizar - Sugere reutilizações')
+    print('$desafio - Envia um desafio')
+    print('$tempo - Informa sobre decomposição')
+    print('================================')
 
-# Separação de materiais
-@bot.command()
-async def reciclar(ctx):
+# ==========================================
+# 4. COMANDO DE BOAS-VINDAS
+# ==========================================
+
+@bot.command(help='Apresenta o EcoBot e seu objetivo.')
+async def hello(ctx):
     await ctx.send(
-        '♻️ COMO SEPARAR O LIXO:\n'
-        '📄 Papel: caixa azul\n'
-        '🥫 Metal: caixa amarela\n'
-        '🥤 Plástico: caixa vermelha\n'
-        '🍾 Vidro: caixa verde\n'
-        'Atenção: verifique as regras de coleta da sua cidade!'
+        'Olá! 🌱 Eu sou o EcoBot!\n'
+        'Estou aqui para ajudar você a preservar o planeta!\n'
+        'Digite $help para conhecer meus comandos.'
     )
 
-# Ideias de reutilização
-@bot.command()
+# ==========================================
+# 5. COMANDO DE DICAS ECOLÓGICAS
+# ==========================================
+
+@bot.command(help='Envia dicas ecológicas em uma ordem específica.')
+async def dica(ctx):
+    global contador_dicas
+
+    await ctx.send(dicas[contador_dicas])
+
+    contador_dicas += 1
+
+    if contador_dicas >= len(dicas):
+        contador_dicas = 0
+
+# ==========================================
+# 6. COMANDO DE RECICLAGEM
+# ==========================================
+
+@bot.command(help='Ensina como separar corretamente os materiais recicláveis.')
+async def reciclar(ctx):
+    await ctx.send(
+        '♻️ **COMO SEPARAR O LIXO:**\n'
+        '📄 Papel: azul\n'
+        '🥫 Metal: amarelo\n'
+        '🥤 Plástico: vermelho\n'
+        '🍾 Vidro: verde\n\n'
+        'Verifique as regras de coleta seletiva da sua cidade!'
+    )
+
+# ==========================================
+# 7. COMANDO DE REUTILIZAÇÃO
+# ==========================================
+
+@bot.command(help='Sugere maneiras criativas de reutilizar objetos.')
 async def reutilizar(ctx):
-    ideias = [
-        'Transforme potes de vidro em porta-lápis!',
-        'Use caixas de papelão para organizar objetos!',
-        'Transforme garrafas em vasos de plantas!',
-        'Reutilize folhas de papel para rascunhos!'
-    ]
-    await ctx.send(random.choice(ideias))
+    ideia = random.choice(ideias)
+    await ctx.send('♻️ **IDEIA DE REUTILIZAÇÃO:**\n' + ideia)
 
-# Desafios sustentáveis
-@bot.command()
+# ==========================================
+# 8. COMANDO DE DESAFIOS
+# ==========================================
+
+@bot.command(help='Apresenta um desafio para incentivar hábitos sustentáveis.')
 async def desafio(ctx):
-    desafios = [
-        'Passe um dia sem utilizar garrafas descartáveis!',
-        'Separe corretamente o lixo da sua casa!',
-        'Evite utilizar sacolas plásticas hoje!',
-        'Reutilize algum objeto que seria descartado!'
-    ]
-    await ctx.send('🌎 Seu desafio de hoje:\n' + random.choice(desafios))
+    desafio_atual = random.choice(desafios)
 
-# Tempo de decomposição
-@bot.command()
-async def tempo(ctx, material):
+    await ctx.send(
+        '🌎 **SEU DESAFIO DE HOJE:**\n'
+        + desafio_atual
+    )
+
+# ==========================================
+# 9. COMANDO DE TEMPO DE DECOMPOSIÇÃO
+# ==========================================
+
+@bot.command(help='Informa quanto tempo diferentes materiais podem levar para se decompor.')
+async def tempo(ctx, material: str = None):
+
     tempos = {
         'plastico': 'Alguns tipos de plástico podem levar centenas de anos para se decompor.',
         'papel': 'O papel pode se decompor em algumas semanas ou meses.',
@@ -84,25 +138,78 @@ async def tempo(ctx, material):
         'lata': 'Latas de alumínio podem levar centenas de anos.'
     }
 
+    if material is None:
+        await ctx.send(
+            'Informe um material!\n'
+            'Exemplo: $tempo plastico\n'
+            'Materiais disponíveis: plastico, papel, vidro e lata.'
+        )
+        return
+
     material = material.lower()
 
     if material in tempos:
-        await ctx.send(tempos[material])
+        await ctx.send('🌎 ' + tempos[material])
     else:
-        await ctx.send('Material não encontrado! Tente: plastico, papel, vidro ou lata.')
+        await ctx.send(
+            'Material não encontrado! Tente: plastico, papel, vidro ou lata.'
+        )
 
-# Comando de ajuda
-@bot.command()
+# ==========================================
+# 10. COMANDO DE AJUDA
+# ==========================================
+
+@bot.command(
+    name='help',
+    help='Mostra todos os comandos e suas descrições.'
+)
 async def ajuda(ctx):
-    await ctx.send(
-        '**🌱 COMANDOS DO ECOBOT 🌱**\n'
-        '$hello - Boas-vindas\n'
-        '$dica - Receba uma dica ecológica\n'
-        '$reciclar - Aprenda a separar o lixo\n'
-        '$reutilizar - Descubra ideias de reutilização\n'
-        '$desafio - Receba um desafio sustentável\n'
-        '$tempo plastico - Consulte o tempo de decomposição'
+
+    embed = discord.Embed(
+        title='🌱 EcoBot - Central de Ajuda',
+        description=(
+            'Olá! Confira abaixo todos os comandos disponíveis '
+            'e descubra como ajudar o planeta!'
+        ),
+        color=discord.Color.green()
     )
+
+    for comando in bot.commands:
+        if comando.hidden:
+            continue
+
+        embed.add_field(
+            name=f'${comando.name}',
+            value=comando.help or 'Sem descrição.',
+            inline=False
+        )
+
+    embed.set_footer(
+        text='EcoBot - Pequenas atitudes, grandes mudanças!'
+    )
+
+    await ctx.send(embed=embed)
+
+# ==========================================
+# 11. TRATAMENTO DE ERROS
+# ==========================================
+
+@bot.event
+async def on_command_error(ctx, error):
+
+    if isinstance(error, commands.CommandNotFound):
+        await ctx.send(
+            '❌ Comando não encontrado! Digite $help para ver os comandos.'
+        )
+
+    elif isinstance(error, commands.MissingRequiredArgument):
+        await ctx.send(
+            '⚠️ Está faltando uma informação! Digite $help para consultar os comandos.'
+        )
+
+    else:
+        print(f'Erro: {error}')
+        await ctx.send('Ocorreu um erro ao executar o comando.')
 
 # Token do bot
 bot.run('SEU_TOKEN_AQUI')
